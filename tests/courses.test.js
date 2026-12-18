@@ -27,7 +27,7 @@ describe('success', () => {
     await request(app).post('/api/v1/courses').set(bearer(auth.teacher())).send(good);
     const res = await request(app).get('/api/v1/courses/TST101');
     expect(res.status).toBe(200);
-    expect(res.body.data.title).toBe('DELIBERATELY WRONG');
+    expect(res.body.data.title).toBe('Testing Course');
   });
   test('responses carry a correlation id', async () => {
     const res = await request(app).get('/health').set('x-correlation-id', 'trace-xyz');
