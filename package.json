@@ -1,0 +1,35 @@
+{
+  "name": "crs-api-lab14",
+  "version": "1.0.0",
+  "description": "CSC337 Lab 14 - CRS Express API with API tests (Supertest/Jest, Postman/Newman) and structured logging (pino)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "seed": "node scripts/seed.js",
+    "build:collection": "node scripts/buildCollection.js",
+    "test": "cross-env NODE_ENV=test jest --runInBand",
+    "newman:run": "newman run postman/crs.collection.json -e postman/local.env.json",
+    "test:api": "start-server-and-test start http://localhost:3000/health newman:run"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^8.19.0",
+    "pino": "^10.1.0"
+  },
+  "devDependencies": {
+    "cross-env": "^10.1.0",
+    "jest": "^30.2.0",
+    "newman": "^6.2.1",
+    "start-server-and-test": "^2.1.2",
+    "supertest": "^7.1.4"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "setupFiles": ["<rootDir>/tests/setup.js"],
+    "testMatch": ["<rootDir>/tests/**/*.test.js", "<rootDir>/nextjs-contrast/**/*.test.js"]
+  }
+}
