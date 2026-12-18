@@ -26,7 +26,7 @@ npm run test:api                # start server, wait for /health, run Newman, st
 | Task 1 – 404 contract | `tests/task1.notfound.test.js` + Postman "Get course by code" (01_Success) and "Unknown course code" (02_Validation) |
 | Task 2 – PATCH matrix | `tests/task2.patch.test.js` (200, 422 READ_ONLY_FIELD, 404, 403, + invalid value/mass assignment) + 5 Postman PATCH requests |
 | Task 3 – redaction & levels | `tests/task3.logging.test.js` |
-| Task 4 – CI gate | workflow file is ready; the red/green screenshots must come from a real GitHub run (see below) |
+| Task 4 – CI gate | repo https://github.com/iabasraza/crs-api-lab14 (private); `screenshots/task4-*.jpg` |
 
 ## Evidence (all produced by real runs)
 * `npm test`: **6 suites, 27 tests passed.**
@@ -36,16 +36,15 @@ npm run test:api                # start server, wait for /health, run Newman, st
 * Checkpoint 14.1: `x-correlation-id: bad id!` was replaced by a fresh `req-<uuid>`; `trace-001`/`task4-…` ids are echoed unchanged.
 * Task 3 grep for one traced request (`trace-grep-output.txt`):
 ```
-{"level":30,...,"correlationId":"task4-fa23-bcs-001","method":"POST","path":"/api/v1/courses","msg":"request received"}
-{"level":30,...,"correlationId":"task4-fa23-bcs-001","event":"db.course.saved","code":"TRC101","msg":"db: course persisted"}
-{"level":30,...,"correlationId":"task4-fa23-bcs-001","method":"POST","path":"/api/v1/courses/","status":201,"durationMs":8,"msg":"request completed"}
+{"level":30,...,"correlationId":"task4-FA23-BCS-001","method":"POST","path":"/api/v1/courses","msg":"request received"}
+{"level":30,...,"correlationId":"task4-FA23-BCS-001","event":"db.course.saved","code":"TRC101","msg":"db: course persisted"}
+{"level":30,...,"correlationId":"task4-FA23-BCS-001","method":"POST","path":"/api/v1/courses/","status":201,"durationMs":7,"msg":"request completed"}
 ```
-(`task4-fa23-bcs-001` is a placeholder id taken from the roll number in your zip name; replace it with yours and re-run
-`npm start 2>&1 | tee server.log`, the curl in the manual, and the grep for your own record.)
+(Roll number FA23-BCS-001; full output in `trace-grep-output.txt`.)
 
-## Task 4 – what you still have to do
-Push this folder as a GitHub repo (the workflow is at `.github/workflows/api-tests.yml`), push once with a deliberately
-wrong assertion for the red screenshot, fix it and push again for the green one. I cannot take those screenshots.
+## Task 4 – CI gate (done)
+Run #1 (deliberately wrong assertion in `tests/courses.test.js`) failed; run #2 (fixed) passed. Evidence in `screenshots/`:
+`task4-red-run.jpg`, `task4-red-log-failing-assertion.jpg`, `task4-red-log-summary.jpg`, `task4-green-run.jpg`.
 
 ## Written answers
 **Why is `{{token}}` saved by a script in the login request?** Tokens expire and differ per user/run, so a script that
