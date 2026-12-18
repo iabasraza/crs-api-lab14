@@ -1,3 +1,3 @@
-{"level":30,"time":1797613000716,"service":"crs-api","correlationId":"task4-fa23-bcs-001","method":"POST","path":"/api/v1/courses","msg":"request received"}
-{"level":30,"time":1797613000723,"service":"crs-api","correlationId":"task4-fa23-bcs-001","event":"db.course.saved","code":"TRC101","msg":"db: course persisted"}
-{"level":30,"time":1797613000723,"service":"crs-api","correlationId":"task4-fa23-bcs-001","method":"POST","path":"/api/v1/courses/","status":201,"durationMs":8,"msg":"request completed"}
+{"level":30,"time":1797614167098,"service":"crs-api","correlationId":"task4-FA23-BCS-001","method":"POST","path":"/api/v1/courses","msg":"request received"}
+{"level":30,"time":1797614167105,"service":"crs-api","correlationId":"task4-FA23-BCS-001","event":"db.course.saved","code":"TRC101","msg":"db: course persisted"}
+{"level":30,"time":1797614167105,"service":"crs-api","correlationId":"task4-FA23-BCS-001","method":"POST","path":"/api/v1/courses/","status":201,"durationMs":7,"msg":"request completed"}
